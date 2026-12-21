@@ -22,6 +22,18 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "saferent",
+    image: "/projects/saferent.svg",
+    badge: "Rental Safety",
+    title: "SafeRent",
+    summary: "Rental property hazard reporting",
+    description:
+      "Tenants can check nearby properties for reported hazards. I built the safety scoring, evidence uploads, and dispute workflow for landlords and inspectors.",
+    status: "in-progress",
+    technologies: ["Django REST Framework", "PostgreSQL", "React", "Docker"],
+    github: "https://github.com/thexcomrade/saferent",
+  },
+  {
     slug: "trip-geni",
     image: "/projects/tripgenius.jpg",
     badge: "Generative AI & RAG",
@@ -41,7 +53,7 @@ export const projects: Project[] = [
       { label: "Knowledge Base", value: "100+ Destinations" },
       { label: "Architecture", value: "Full-Stack RAG" },
     ],
-    github: "https://github.com/thexcomrade/TripGenius",
+    github: "https://github.com/thexcomrade/tripgeni",
     demo: "https://tripgenius-kohl.vercel.app/",
   },
   {
@@ -66,6 +78,30 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/thexcomrade/DEEP-FAKE-FACE-DETECTION",
     demo: "https://deepfakefacedetection.vercel.app/",
+  },
+  {
+    slug: "parallax",
+    image: "/projects/parallax.svg",
+    badge: "College Project",
+    title: "PARALLAX",
+    summary: "Audio-visual deepfake detection",
+    description:
+      "I built a pipeline that analyzes facial motion and speech across 16-frame video windows. I’m refining how it weighs audio and visual evidence to detect manipulated clips.",
+    status: "completed",
+    technologies: ["Python", "PyTorch", "ViT-B/16", "MFCC"],
+    github: "https://github.com/thexcomrade/parallax",
+  },
+  {
+    slug: "trustmile",
+    image: "/projects/trustmile.svg",
+    badge: "Research & Design",
+    title: "TRUSTMILE",
+    summary: "Freelance project risk research",
+    description:
+      "What makes a freelance project stall? I’m mapping how clients and freelancers agree on milestones, track deliverables, and spot early signs of delay.",
+    status: "in-progress",
+    technologies: ["Requirements analysis", "System design", "Risk modeling"],
+    github: "https://github.com/thexcomrade/trustmile",
   },
   {
     slug: "nutriplan-ai",
