@@ -56,13 +56,12 @@ export default async function Projects() {
                 <div className="project-image-wrapper">
                   <Image
                     src={project.image}
-                    alt=""
-                    width={548}
-                    height={306}
+                    alt={`Cinematic workstation illustration for ${project.title}`}
+                    width={620}
+                    height={620}
                     className="project-image"
                     unoptimized
                   />
-                  <div className="project-image-overlay" aria-hidden="true" />
                 </div>
 
                 {/* Card Content */}
@@ -112,28 +111,28 @@ export default async function Projects() {
                       </a>
                     )}
 
-                  {project.demo ? (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="project-button project-demo"
-                      aria-label={`Open live demo for ${project.title} (opens in new tab)`}
-                    >
-                      <span>Live Demo</span>
-                      <ExternalLink size={13} aria-hidden="true" />
-                    </a>
-                  ) : (
-                    project.status === "prototype" && (
-                      <div
-                        className="project-button project-disabled"
-                        aria-label={`${project.title} is currently in active prototyping`}
+                    {project.demo ? (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-button project-demo"
+                        aria-label={`Open live demo for ${project.title} (opens in new tab)`}
                       >
-                        <Lock size={12} aria-hidden="true" />
-                        <span>In Development</span>
-                      </div>
-                    )
-                  )}
+                        <span>Live Demo</span>
+                        <ExternalLink size={13} aria-hidden="true" />
+                      </a>
+                    ) : (
+                      project.status === "prototype" && (
+                        <div
+                          className="project-button project-disabled"
+                          aria-label={`${project.title} is currently in active prototyping`}
+                        >
+                          <Lock size={12} aria-hidden="true" />
+                          <span>In Development</span>
+                        </div>
+                      )
+                    )}
                   </div>
                 </div>
               </article>
