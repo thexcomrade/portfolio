@@ -2504,26 +2504,20 @@ transform-origin: center bottom;
 .project-image-wrapper {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1;
+  flex: none;
   overflow: hidden;
-  background: #050816;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: #0a0f20;
 }
 .project-image {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transition: transform 0.6s ease;
+  object-fit: contain;
+  transition: filter 0.3s ease;
 }
 .project-card:hover .project-image {
-  transform: scale(1.05);
-}
-.project-image-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 65%, rgba(6, 9, 20, 0.28));
-  pointer-events: none;
+  filter: brightness(1.06);
 }
 
 /* ===========================
@@ -2656,12 +2650,13 @@ transform-origin: center bottom;
 =========================== */
 .project-buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: auto;
   padding-top: 4px;
 }
 .project-button {
-  flex: 1;
+  flex: 1 1 162px;
   min-height: 40px;
   padding: 0 12px;
   display: inline-flex;
@@ -2858,17 +2853,6 @@ transform-origin: center bottom;
 }
 
 /* ===========================
-   SMOOTH IMAGE EFFECT
-=========================== */
-.project-image {
-  display:block;
-  filter: brightness(.95) contrast(1.02) saturate(1.02);
-}
-.project-card:hover .project-image {
-  filter: brightness(1.03) contrast(1.05) saturate(1.1);
-}
-
-/* ===========================
    TITLE ANIMATION
 =========================== */
 .project-title {
@@ -2942,7 +2926,7 @@ transform-origin: center bottom;
 /* ===========================
    LAPTOP
 =========================== */
-@media (max-width:1300px) {
+@media (max-width:1080px) {
   .projects-grid {
     grid-template-columns: repeat(2,1fr);
     gap:24px;
@@ -3015,7 +2999,7 @@ transform-origin: center bottom;
 
 @media (max-width:375px) {
   .project-buttons {
-    flex-direction: column;
+    flex-direction: row;
   }
   .project-button {
     width: 100%;
@@ -3041,9 +3025,6 @@ transform-origin: center bottom;
 }
 .project-card {
   isolation:isolate;
-}
-.project-image-wrapper {
-  border-bottom: 1px solid rgba(255,255,255,.05);
 }
 .project-content>*:last-child {
   margin-bottom:0;
@@ -8851,28 +8832,6 @@ html {
 .skill-card-glass .skill-card-top { gap: 8px; flex-wrap: wrap; }
 
 /* ======================================================
-   PROJECTS SECTION — Balanced 16:10 Cinematic Ratio
-====================================================== */
-.project-image-wrapper {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 548 / 306;
-  flex-shrink: 0;
-  border-radius: 16px 16px 0 0;
-  overflow: hidden;
-  background: #0a0f20;
-}
-.project-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-.project-card:hover .project-image {
-  transform: scale(1.06);
-}
-
-/* ======================================================
    EXPERIENCE SECTION — Dual-Column Stackmod ID Card
 ====================================================== */
 .experience-showcase-grid {
@@ -10423,7 +10382,7 @@ html {
 ================================================================ */
 .project-button {
   height: 40px !important;
-  padding: 0 28px !important;
+  padding: 0 10px !important;
   border-radius: 999px !important;
   font-size: 0.85rem !important;
   letter-spacing: 0.04em !important;
