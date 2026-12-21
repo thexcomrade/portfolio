@@ -39,10 +39,10 @@ export default async function Projects() {
         {/* Section Heading */}
         <div className="section-header">
           <h2 className="section-title">
-            Flagship <span>Projects &amp; Works</span>
+            Selected <span>Projects</span>
           </h2>
           <p className="section-subtitle">
-            Selected work in applied AI, software engineering, and robotics.
+            Explore the source code and try the available demos.
           </p>
         </div>
 
@@ -149,7 +149,7 @@ export default async function Projects() {
             target="_blank"
             rel="noopener noreferrer"
             className="projects-github-button"
-            aria-label="Visit Devanarayanan's GitHub Profile (opens in new tab)"
+            aria-label="Explore More on GitHub (opens in new tab)"
           >
             <FaGithub size={17} aria-hidden="true" />
             <span>Explore More on GitHub</span>

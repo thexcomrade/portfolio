@@ -38,7 +38,7 @@ export default function SpaceBackground() {
         cancelAnimationFrame(animationRef.current);
         animationRef.current = null;
         renderStatic();
-      } else if (isVisible && animationRef.current === null) {
+      } else if (!prefersReducedMotion && isVisible && animationRef.current === null) {
         animationRef.current = requestAnimationFrame(render);
       }
     };
@@ -104,7 +104,6 @@ export default function SpaceBackground() {
     };
 
     window.addEventListener("resize", handleResize, { passive: true });
-    handleResize();
 
     /* =========================================================
        MOUSE TRACKING (SMOOTH INTERPOLATION)
@@ -218,15 +217,14 @@ export default function SpaceBackground() {
       }
     };
 
-    if (!prefersReducedMotion) {
-      animationRef.current = requestAnimationFrame(render);
-    } else {
-      renderStatic();
-    }
+    // Resizing can invoke renderStatic, so initialize after both renderers.
+    handleResize();
+    handleVisibilityChange();
 
     return () => {
       if (animationRef.current !== null) {
         cancelAnimationFrame(animationRef.current);
+        animationRef.current = null;
       }
       motionQuery.removeEventListener("change", handleMotionPreference);
       window.removeEventListener("resize", handleResize);

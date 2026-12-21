@@ -1,264 +1,120 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowUpRight, Database, Sparkles, Workflow } from "lucide-react";
+import { FaPython, FaRobot } from "react-icons/fa";
 import {
-  FaPython,
-  FaGitAlt,
-  FaRobot,
-} from "react-icons/fa";
-import {
-  SiPytorch,
-  SiNextdotjs,
-  SiFastapi,
-  SiTypescript,
-  SiScikitlearn,
-  SiOpencv,
+  SiDjango, SiFastapi, SiNextdotjs, SiOpencv, SiPytorch, SiReact, SiScikitlearn,
 } from "react-icons/si";
-import { X, Sparkles } from "lucide-react";
+import { projects } from "@/data/projects";
 
-interface SkillItem {
-  name: string;
-  category: string;
-  icon: React.ReactNode;
-  color: string;
-  level: string;
-  description: string;
-  details: string[];
-}
-
-const skillsData: SkillItem[] = [
+const skills = [
   {
-    name: "Python",
-    category: "AI & Machine Learning",
-    icon: <FaPython />,
-    color: "#38bdf8",
-    level: "Core Language",
-    description: "Primary language for deep learning, computer vision, data manipulation, and high-performance backend services.",
-    details: ["NumPy & Pandas vectorized data pipelines", "Scikit-Learn, PyTorch & TensorFlow workflows", "Asynchronous I/O with FastAPI and Pydantic schemas"],
+    name: "Python", category: "Programming", icon: <FaPython />, color: "#63c7ff",
+    work: "I split Trip Geni’s Python backend into services for destination lookup, itinerary generation, and fallback plans.",
+    project: "trip-geni",
   },
   {
-    name: "Generative AI & RAG",
-    category: "Generative AI & RAG",
-    icon: <Sparkles />,
-    color: "#ff7a18",
-    level: "Production Deployed",
-    description: "Retrieval-Augmented Generation architectures combining curated vector knowledge with frontier LLMs.",
-    details: ["Gemini 2.5 Flash & OpenAI LLM integration", "Tourism RAG knowledge base across 100+ destinations", "Deterministic fallback routing & structured JSON generation"],
+    name: "Django REST Framework", category: "Backend", icon: <SiDjango />, color: "#62dbae",
+    work: "I built APIs that let tenants report hazards, landlords submit repair evidence, and inspectors resolve disputes.",
+    project: "saferent",
   },
   {
-    name: "Computer Vision & OpenCV",
-    category: "Computer Vision",
-    icon: <SiOpencv />,
-    color: "#36f7f9",
-    level: "Evaluation Benchmark",
-    description: "Facial landmarking, image feature extraction, and real-time deepfake classification pipelines.",
-    details: ["OpenCV color-space & edge feature extraction", "Linear SVC classifier benchmarked on 1,000 face images", "7.63ms per-face CPU inference latency footprint"],
+    name: "SQL & PostgreSQL", category: "Backend", icon: <Database />, color: "#85baff",
+    work: "I used the Haversine formula in PostgreSQL to filter nearby properties by distance, then added safety score filters.",
+    project: "saferent",
   },
   {
-    name: "Machine Learning & Scikit-Learn",
-    category: "AI & Machine Learning",
-    icon: <SiScikitlearn />,
-    color: "#F7931E",
-    level: "Core Specialization",
-    description: "Classical statistical machine learning algorithms, classification models, and rigorous metric evaluation.",
-    details: ["Linear Support Vector Classification (SVC)", "Cross-validation, hyperparameter tuning & grid search", "Evaluation metrics: ROC-AUC (0.9275), F1-Score (93.31%), Accuracy (93.40%)"],
+    name: "FastAPI & SQLAlchemy", category: "Backend", icon: <SiFastapi />, color: "#52dbc6",
+    work: "I connected Trip Geni’s web interface to Python REST endpoints for travel preferences, itineraries, and budget estimates.",
+    project: "trip-geni",
   },
   {
-    name: "Deep Learning & PyTorch",
-    category: "AI & Machine Learning",
-    icon: <SiPytorch />,
-    color: "#EE4C2C",
-    level: "Applied Engineering",
-    description: "Neural network architectures for image classification, transfer learning, and pattern recognition.",
-    details: ["Convolutional Neural Networks (CNNs)", "Transfer learning with standard vision backbones", "Model training, validation splits & loss convergence"],
+    name: "Generative AI & RAG", category: "AI & ML", icon: <Sparkles />, color: "#ffa565",
+    work: "I grounded Gemini prompts in travel data for 100+ destinations and added a fallback when the model is unavailable.",
+    project: "trip-geni",
   },
   {
-    name: "FastAPI & Python Backends",
-    category: "Backend & Systems",
-    icon: <SiFastapi />,
-    color: "#009688",
-    level: "Production Deployed",
-    description: "Asynchronous RESTful APIs engineered for scalable microservices and low-latency model inference.",
-    details: ["Asynchronous route handlers with strict Pydantic validation", "SQLAlchemy ORM integration & medical data schema design", "OpenAPI / Swagger automatic specification and documentation"],
+    name: "scikit-learn", category: "AI & ML", icon: <SiScikitlearn />, color: "#ffb451",
+    work: "I evaluated a calibrated linear SVC on 1,000 held-out face images. It achieved 93.40% accuracy and a 93.31% F1 score.",
+    project: "deepfake-detection",
   },
   {
-    name: "Next.js & React 19",
-    category: "Web & Frontend",
-    icon: <SiNextdotjs />,
-    color: "#ffffff",
-    level: "Production Deployed",
-    description: "Modern full-stack web applications with Next.js App Router, server-rendered components, and responsive UI.",
-    details: ["Next.js 16 App Router architecture & TypeScript contracts", "Accessible, keyboard-navigable component design (WCAG AA)", "Framer Motion restrained physics and responsive layout composition"],
+    name: "OpenCV & Flask", category: "AI & ML", icon: <SiOpencv />, color: "#62e3ed",
+    work: "I converted face images to 64 × 64 grayscale arrays and served the classifier through Flask. CPU inference took 7.63 ms per face.",
+    project: "deepfake-detection",
   },
   {
-    name: "TypeScript",
-    category: "Web & Frontend",
-    icon: <SiTypescript />,
-    color: "#3178C6",
-    level: "Core Specialization",
-    description: "Strictly typed JavaScript ensuring bug-free data flow between client interfaces and backend endpoints.",
-    details: ["Strict type checking without unwarranted any types", "Generic data models and structured project interfaces", "Type-safe React hooks, props, and API response contracts"],
+    name: "PyTorch & Transformers", category: "AI & ML", icon: <SiPytorch />, color: "#ff805a",
+    work: "I processed video in 16-frame windows and extracted audio features at 16 kHz. I’m refining how the two streams influence predictions.",
+    project: "parallax",
   },
   {
-    name: "Robotics & Embedded Systems",
-    category: "Robotics & Hardware",
-    icon: <FaRobot />,
-    color: "#10b981",
-    level: "Hardware Verified",
-    description: "Physical autonomous mobile robots, microcontrollers, sensor integration, and motor actuation.",
-    details: ["Arduino C++ embedded firmware & L293D motor drivers", "Ultrasonic distance sensing with micro-servo scanning routines", "HC-05 Bluetooth transceiver communication & mobile override"],
+    name: "React & TypeScript", category: "Frontend", icon: <SiReact />, color: "#61dafb",
+    work: "I built property search filters and a safety breakdown so renters can see which reports affect each property’s score.",
+    project: "saferent",
   },
   {
-    name: "Git, GitHub & Engineering Tools",
-    category: "Developer Tools",
-    icon: <FaGitAlt />,
-    color: "#F05032",
-    level: "Production Workflow",
-    description: "Professional version control, collaborative development, and deployment pipelines.",
-    details: ["Branching strategies, semantic commits & code reviews", "GitHub Actions CI/CD workflows and linting checks", "Google Colab GPU environments & reproducible requirements"],
+    name: "Next.js & JavaScript", category: "Frontend", icon: <SiNextdotjs />, color: "#f5f5f5",
+    work: "I built a trip planning interface that turns a destination, budget, and travel dates into a day-by-day plan.",
+    project: "trip-geni",
+  },
+  {
+    name: "Git, GitHub & Docker", category: "Tools", icon: <Workflow />, color: "#ff9861",
+    work: "I used Git for version control and Docker to run SafeRent’s Django tests against PostgreSQL.",
+    project: "saferent",
+  },
+  {
+    name: "Arduino & Robotics", category: "Robotics", icon: <FaRobot />, color: "#c8a6ff",
+    work: "I combined Bluetooth commands, ultrasonic distance sensing, and servo scanning to steer a four-wheel robot around obstacles.",
+    project: "smart-obstacle-robot",
   },
 ];
 
-const categories = [
-  "All",
-  "AI & Machine Learning",
-  "Generative AI & RAG",
-  "Computer Vision",
-  "Backend & Systems",
-  "Web & Frontend",
-  "Robotics & Hardware",
-  "Developer Tools",
-];
+const categories = ["All", ...new Set(skills.map(skill => skill.category))];
 
 export default function Skills() {
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [selectedSkill, setSelectedSkill] = useState<SkillItem | null>(null);
-
-  const filteredSkills =
-    activeCategory === "All"
-      ? skillsData
-      : skillsData.filter((skill) => skill.category === activeCategory);
+  const [active, setActive] = useState("All");
+  const visible = skills.filter(skill => active === "All" || skill.category === active);
 
   return (
     <section id="skills" className="page-section skills-section">
       <div className="section-inner">
-        {/* Section Header */}
         <div className="section-header">
-          <h2 className="section-title">
-            Technical <span>Competencies &amp; Stack</span>
-          </h2>
-          <p className="section-subtitle">
-            Evidence-based tools and technologies deployed across practical AI/ML, backend APIs, and hardware systems.
-          </p>
+          <h2 className="section-title">Technical <span>Competencies &amp; Stack</span></h2>
+          <p className="section-subtitle">What I built with each tool. Select a card to see the source on GitHub.</p>
         </div>
-
-        {/* Category Filters */}
-        <div className="skills-filter-bar" role="tablist" aria-label="Technology Categories">
-          {categories.map((category) => (
-            <button
-              key={category}
-              role="tab"
-              aria-selected={activeCategory === category}
-              className={`skills-filter-btn ${
-                activeCategory === category ? "active" : ""
-              }`}
-              onClick={() => setActiveCategory(category)}
-            >
+        <div className="skills-filter-bar" role="group" aria-label="Filter skills">
+          {categories.map(category => (
+            <button key={category} type="button" aria-pressed={active === category}
+              className={`skills-filter-btn${active === category ? " active" : ""}`}
+              onClick={() => setActive(category)}>
               {category}
             </button>
           ))}
         </div>
-
-        {/* Responsive Cards Grid */}
+        <p className="sr-only" role="status">{visible.length} skills shown</p>
         <div className="skills-cards-grid">
-          {filteredSkills.map((skill) => (
-            <div
-              key={skill.name}
-              className="skill-card-glass"
-              style={{ "--skill-accent": skill.color } as React.CSSProperties}
-              onClick={() => setSelectedSkill(skill)}
-              role="button"
-              tabIndex={0}
-              aria-label={`View detailed competencies for ${skill.name}`}
-              onKeyDown={(e) => e.key === "Enter" && setSelectedSkill(skill)}
-            >
-              <div className="skill-card-top">
-                <div className="skill-card-icon" aria-hidden="true">{skill.icon}</div>
-                <div className="skill-card-badge">{skill.category}</div>
-              </div>
-
-              <h3 className="skill-card-title">{skill.name}</h3>
-              <p className="skill-card-desc">{skill.description}</p>
-
-              {/* Competency Level indicator */}
-              <div className="skill-progress-container">
-                <div className="skill-progress-header">
-                  <span>Competency</span>
-                  <span style={{ color: "var(--skill-accent, #ff7a18)", fontWeight: 700 }}>{skill.level}</span>
+          {visible.map(skill => {
+            const project = projects.find(item => item.slug === skill.project);
+            return (
+              <a key={skill.name} href={project?.github} target="_blank" rel="noopener noreferrer"
+                className="skill-card-glass" style={{ "--skill-accent": skill.color } as React.CSSProperties}>
+                <div className="skill-card-top">
+                  <div className="skill-card-icon" aria-hidden="true">{skill.icon}</div>
+                  <span className="skill-card-badge">{skill.category}</span>
                 </div>
-                <div className="skill-progress-track">
-                  <div
-                    className="skill-progress-fill"
-                    style={{
-                      width: "100%",
-                      background: "linear-gradient(90deg, rgba(229, 71, 4, 0.4), var(--skill-accent, #ff7a18))",
-                    }}
-                  />
-                </div>
-              </div>
-            </div>
-          ))}
+                <h3 className="skill-card-title">{skill.name}</h3>
+                <p className="skill-card-desc">{skill.work}</p>
+                <span className="skill-source">{project?.title}<ArrowUpRight size={16} aria-hidden="true" />
+                  <span className="sr-only"> on GitHub (opens in a new tab)</span>
+                </span>
+              </a>
+            );
+          })}
         </div>
+        <p className="skill-other">Additional tools and coursework: HTML, CSS, NumPy, pandas, TensorFlow, Google Colab, and Vercel.</p>
       </div>
-
-      {/* VisionOS Glass Modal */}
-      {selectedSkill && (
-        <div
-          className="skills-modal-backdrop"
-          onClick={() => setSelectedSkill(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-skill-title"
-        >
-          <div
-            className="skills-modal-card"
-            onClick={(e) => e.stopPropagation()}
-            style={{ "--skill-accent": selectedSkill.color } as React.CSSProperties}
-          >
-            <button
-              className="skills-modal-close"
-              onClick={() => setSelectedSkill(null)}
-              aria-label="Close modal"
-            >
-              <X size={18} aria-hidden="true" />
-            </button>
-
-            <div className="skills-modal-header">
-              <div className="skills-modal-icon" aria-hidden="true">{selectedSkill.icon}</div>
-              <div>
-                <h3 id="modal-skill-title" className="skills-modal-title">{selectedSkill.name}</h3>
-                <span className="skills-modal-tag">{selectedSkill.category}</span>
-              </div>
-            </div>
-
-            <p className="skills-modal-desc">{selectedSkill.description}</p>
-
-            <div className="skills-modal-details">
-              <h4>
-                <Sparkles size={14} aria-hidden="true" style={{ display: "inline-block", marginRight: "6px" }} />
-                Key Capabilities &amp; Workflows
-              </h4>
-              <ul>
-                {selectedSkill.details.map((detail, idx) => (
-                  <li key={idx}>
-                    <span className="detail-dot" aria-hidden="true" /> {detail}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

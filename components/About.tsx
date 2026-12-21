@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import {
   BrainCircuit,
@@ -8,17 +6,10 @@ import {
   Terminal,
   Code2,
   CheckCircle2,
-  HeartPulse,
+  House,
 } from "lucide-react";
 
 export default function About() {
-  const today = new Date();
-  const birthDate = new Date(2004, 6, 30);
-  let age = today.getFullYear() - birthDate.getFullYear();
-  if (today < new Date(today.getFullYear(), 6, 30)) {
-    age--;
-  }
-
   const storyActs = [
     {
       act: "ACT 01",
@@ -26,35 +17,35 @@ export default function About() {
       subtitle: "Robotics, Arduino & Embedded Systems",
       icon: <Zap size={20} className="story-act-icon" aria-hidden="true" />,
       description:
-        "My curiosity about technology began in hardware. Working with Arduino, motor drivers, ultrasonic distance sensors, and Bluetooth modules at Sainik School Kazhakkootam and beyond taught me how code interacts with the physical world, creating tangible autonomous machines.",
-      highlight: "Bridging Embedded Logic to Real Movement",
+        "At Sainik School Kazhakootam, I studied computer science. Later, I built a Bluetooth-controlled Arduino robot that scans for obstacles before moving.",
+      highlight: "Arduino and sensor control",
     },
     {
       act: "ACT 02",
-      title: "Foundations in Intelligence",
+      title: "Learning to evaluate models",
       subtitle: "Machine Learning, Deep Learning & CV",
       icon: <BrainCircuit size={20} className="story-act-icon" aria-hidden="true" />,
       description:
-        "Pursuing my B.Tech in AI & ML at Mangalam College of Engineering (APJAKTU) gave me rigorous mathematical and algorithmic grounding. I developed computer vision pipelines with OpenCV, evaluated classification architectures, and engineered our 93.4% accurate Deepfake Face Detection System.",
-      highlight: "From Algorithms to Verified Evaluation",
+        "I earned my B.Tech in AI and Machine Learning at Mangalam College of Engineering with a minor in Robotics and Automation. My deepfake classifier reached 93.4% accuracy on 1,000 held-out images.",
+      highlight: "Image classification and testing",
     },
     {
       act: "ACT 03",
-      title: "Purposeful Engineering",
-      subtitle: "Healthcare Data & Resilient Architecture",
-      icon: <HeartPulse size={20} className="story-act-icon" aria-hidden="true" />,
+      title: "Building SafeRent",
+      subtitle: "Django, PostgreSQL & React",
+      icon: <House size={20} className="story-act-icon" aria-hidden="true" />,
       description:
-        "Developing Nutri Plan AI and exploring healthcare applications focused my efforts on data integrity—structuring domain schemas, evaluating medical vision models, and building resilient FastAPI services for real-world impact.",
-      highlight: "Pragmatic Architecture for Critical Domains",
+        "I designed a workflow where renters report hazards, landlords submit repair evidence, and inspectors resolve disputes. The safety score changes as reports are resolved.",
+      highlight: "Role-based APIs and location search",
     },
     {
       act: "ACT 04",
       title: "Full-Stack Applied AI",
-      subtitle: "Production RAG Pipelines & Modern Web",
+      subtitle: "Retrieval and web applications",
       icon: <Code2 size={20} className="story-act-icon" aria-hidden="true" />,
       description:
-        "As a Software Engineer Intern at Stackup Learning, I build production-grade systems linking Next.js and TypeScript frontends with Python and FastAPI backends, integrating Gemini 2.5 Flash with custom 100+ destination RAG knowledge bases for Trip Geni.",
-      highlight: "Enterprise RAG & Full-Stack Reliability",
+        "At Stackup Learning, I connect Python services to Next.js interfaces. In Trip Geni, I use data on more than 100 destinations to give Gemini context for travel recommendations.",
+      highlight: "Python, FastAPI and TypeScript",
     },
   ];
 
@@ -64,7 +55,7 @@ export default function About() {
         {/* Section Header */}
         <div className="section-header">
           <h2 className="section-title">
-            The Story of <span>Me &amp; My Code</span>
+            About <span>Me</span>
           </h2>
         </div>
 
@@ -93,7 +84,6 @@ export default function About() {
                   alt="Devanarayanan V S portrait"
                   width={420}
                   height={420}
-                  priority
                   className="story-portrait-img"
                 />
               </div>
@@ -108,9 +98,7 @@ export default function About() {
                     <span>Kollam, Kerala, India</span>
                   </span>
                   <span className="story-meta-dot" aria-hidden="true">•</span>
-                  <span suppressHydrationWarning>
-                    {age !== null ? `${age} Years Old` : "..."}
-                  </span>
+                  <span>Class of 2026</span>
                 </div>
 
                 <div className="story-status-pill">
@@ -124,7 +112,7 @@ export default function About() {
             <div className="story-metrics-stack">
               <div className="story-metric-box">
                 <span className="story-metric-number">93.4%</span>
-                <span className="story-metric-desc">Deepfake Model Accuracy</span>
+                <span className="story-metric-desc">Face classifier accuracy</span>
               </div>
               <div className="story-metric-box">
                 <span className="story-metric-number">7.63ms</span>
