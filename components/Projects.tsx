@@ -134,10 +134,11 @@ export default async function Projects() {
                       </div>
                     )
                   )}
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
 
         {/* GitHub Footer Callout */}
