@@ -84,7 +84,6 @@ export default function Projects() {
                       aria-label={`Open live demo for ${project.title} (opens in new tab)`}
                     >
                       <span>Live Demo</span>
-                      <ExternalLink size={13} aria-hidden="true" />
                     </a>
                   ) : (
                     project.status === "prototype" && (
