@@ -193,10 +193,8 @@ export default function Navbar() {
           </Link>
 
           {/* DESKTOP DOCK NAVIGATION (Sliding Fluid Orange Capsule Pill) */}
-          <nav
+          <div
             className="ref-dock-menu"
-            role="menubar"
-            aria-label="Primary navigation"
             onMouseLeave={() => setHoveredSection(null)}
           >
             {navigation.map((item) => {
@@ -244,13 +242,13 @@ export default function Navbar() {
                 </Link>
               );
             })}
-          </nav>
+          </div>
 
           {/* RESUME + MOBILE MENU */}
           <div className="ref-navbar-right">
             <a
               href="/resume.pdf"
-              download="Devanarayanan_Resume.pdf"
+              download="Devanarayanan_VS_Resume.pdf"
               className="ref-resume-btn"
               aria-label="Download resume"
             >
@@ -267,7 +265,7 @@ export default function Navbar() {
               className="ref-mobile-toggle"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
-              aria-controls="ref-mobile-navigation"
+              aria-controls={mobileMenuOpen ? "ref-mobile-navigation" : undefined}
               onClick={() => setMobileMenuOpen((previous) => !previous)}
             >
               {mobileMenuOpen ? (
@@ -319,7 +317,7 @@ export default function Navbar() {
             <div className="ref-mobile-actions">
               <a
                 href="/resume.pdf"
-                download="Devanarayanan_Resume.pdf"
+                download="Devanarayanan_VS_Resume.pdf"
                 className="ref-mobile-resume"
               >
                 <Download size={16} aria-hidden="true" />
