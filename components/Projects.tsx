@@ -56,7 +56,7 @@ export default async function Projects() {
                 <div className="project-image-wrapper">
                   <Image
                     src={project.image}
-                    alt={`Cinematic workstation illustration for ${project.title}`}
+                    alt={`Editorial cover for ${project.title}`}
                     width={620}
                     height={620}
                     className="project-image"
