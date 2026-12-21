@@ -2650,12 +2650,13 @@ transform-origin: center bottom;
 =========================== */
 .project-buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: auto;
   padding-top: 4px;
 }
 .project-button {
-  flex: 1;
+  flex: 1 1 162px;
   min-height: 40px;
   padding: 0 12px;
   display: inline-flex;
@@ -2998,7 +2999,7 @@ transform-origin: center bottom;
 
 @media (max-width:375px) {
   .project-buttons {
-    flex-direction: column;
+    flex-direction: row;
   }
   .project-button {
     width: 100%;
@@ -10381,7 +10382,7 @@ html {
 ================================================================ */
 .project-button {
   height: 40px !important;
-  padding: 0 28px !important;
+  padding: 0 10px !important;
   border-radius: 999px !important;
   font-size: 0.85rem !important;
   letter-spacing: 0.04em !important;
