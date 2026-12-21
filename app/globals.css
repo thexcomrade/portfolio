@@ -2522,7 +2522,7 @@ transform-origin: center bottom;
 .project-image-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.2), rgba(6, 9, 20, 0.85));
+  background: linear-gradient(180deg, transparent 65%, rgba(6, 9, 20, 0.28));
   pointer-events: none;
 }
 
@@ -8856,8 +8856,8 @@ html {
 .project-image-wrapper {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  max-height: 220px;
+  aspect-ratio: 548 / 306;
+  flex-shrink: 0;
   border-radius: 16px 16px 0 0;
   overflow: hidden;
   background: #0a0f20;

@@ -12,7 +12,7 @@ test("every featured project has its own cover, slug and repository", async () =
   }
   for (const project of projects) {
     assert.match(project.github, /^https:\/\/github\.com\/thexcomrade\/[\w.-]+$/);
-    assert.match(project.image, /^\/projects\/[\w.-]+$/);
+    assert.match(project.image, /^\/projects\/covers\/[\w.-]+$/);
     const file = await stat(new URL("../public" + project.image, import.meta.url));
     assert.ok(file.isFile() && file.size > 0, project.slug);
   }

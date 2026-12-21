@@ -57,10 +57,10 @@ export default async function Projects() {
                   <Image
                     src={project.image}
                     alt=""
-                    width={900}
-                    height={506}
+                    width={548}
+                    height={306}
                     className="project-image"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    unoptimized
                   />
                   <div className="project-image-overlay" aria-hidden="true" />
                 </div>

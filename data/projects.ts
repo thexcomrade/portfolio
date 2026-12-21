@@ -23,7 +23,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "saferent",
-    image: "/projects/saferent.svg",
+    image: "/projects/covers/saferent.webp",
     badge: "Rental Safety",
     title: "SafeRent",
     summary: "Rental property hazard reporting",
@@ -35,7 +35,7 @@ export const projects: Project[] = [
   },
   {
     slug: "trip-geni",
-    image: "/projects/tripgenius.jpg",
+    image: "/projects/covers/tripgenius.webp",
     badge: "Generative AI & RAG",
     title: "Trip Geni",
     summary: "AI-Powered Full-Stack Travel Planning Platform",
@@ -58,7 +58,7 @@ export const projects: Project[] = [
   },
   {
     slug: "deepfake-detection",
-    image: "/projects/deepfake.jpg",
+    image: "/projects/covers/deepfake.webp",
     badge: "Computer Vision & ML",
     title: "Deepfake Face Detection System",
     summary: "High-Precision Facial Manipulation Classifier",
@@ -81,7 +81,7 @@ export const projects: Project[] = [
   },
   {
     slug: "parallax",
-    image: "/projects/parallax.svg",
+    image: "/projects/covers/parallax.webp",
     badge: "College Project",
     title: "PARALLAX",
     summary: "Audio-visual deepfake detection",
@@ -93,7 +93,7 @@ export const projects: Project[] = [
   },
   {
     slug: "trustmile",
-    image: "/projects/trustmile.svg",
+    image: "/projects/covers/trustmile.webp",
     badge: "Research & Design",
     title: "TRUSTMILE",
     summary: "Freelance project risk research",
@@ -105,7 +105,7 @@ export const projects: Project[] = [
   },
   {
     slug: "nutriplan-ai",
-    image: "/projects/nutriplan.jpg",
+    image: "/projects/covers/nutriplan.webp",
     badge: "Healthcare & Nutrition AI",
     title: "Nutri Plan AI",
     summary: "AI-Powered Dietary Intelligence Prototype",
@@ -126,7 +126,7 @@ export const projects: Project[] = [
   },
   {
     slug: "smart-obstacle-robot",
-    image: "/projects/robot.jpg",
+    image: "/projects/covers/robot.webp",
     badge: "Robotics & Embedded",
     title: "Bluetooth Obstacle Avoidance Robot",
     summary: "Autonomous 4-Wheel Microcontroller Mobile Robot",
@@ -148,7 +148,7 @@ export const projects: Project[] = [
   },
   {
     slug: "frobo-companion",
-    image: "/projects/frobo.jpg",
+    image: "/projects/covers/frobo.webp",
     badge: "Hardware & Robotics",
     title: "FROBO Companion Robot",
     summary: "Interactive Desktop Companion Prototype",
@@ -169,7 +169,7 @@ export const projects: Project[] = [
   },
   {
     slug: "love-chronicles",
-    image: "/projects/lovechronicles.jpg",
+    image: "/projects/covers/lovechronicles.webp",
     badge: "Interactive Web",
     title: "Love Chronicles",
     summary: "Dynamic Storytelling & Animated Web Experience",
