@@ -65,7 +65,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="ref-home">
+    <div className="ref-home">
       <section
         id="home"
         className="ref-hero-section"
@@ -100,7 +100,7 @@ export default function Home() {
                 className="ref-hero-name-artwork"
                 sizes="(max-width: 640px) 90vw, (max-width: 1024px) 70vw, 480px"
               />
-              <h1 className="sr-only">DEVANARAYANAN- AI &amp; ML Engineer</h1>
+              <h1 id="ref-hero-title" className="sr-only">Devanarayanan V S — Python Developer and AI/ML Engineer</h1>
             </div>
 
             <p className="ref-hero-descriptor">
@@ -112,8 +112,8 @@ export default function Home() {
             </p>
 
             <p className="ref-hero-intro">
-              B.Tech in Artificial Intelligence &amp; Machine Learning with a minor in Robotics.
-              Building high-performance RAG pipelines, computer vision models, and scalable full-stack applications with Next.js and FastAPI.
+              I’m a 2026 AI &amp; ML graduate and Software Engineer Intern at Stackup Learning.
+              I build Python APIs, AI travel planners, and tools for detecting manipulated images and video.
             </p>
 
             <div className="ref-hero-actions">
@@ -148,7 +148,7 @@ export default function Home() {
             {/* Verified Technical Highlights */}
             <div
               className="ref-hero-stats"
-              aria-label="Verified technical highlights"
+              aria-label="Technical highlights"
             >
               <div className="ref-stat-item">
                 <span className="ref-stat-value">B.Tech</span>
@@ -165,7 +165,7 @@ export default function Home() {
               <div className="ref-stat-item">
                 <span className="ref-stat-value">93.4%</span>
                 <span className="ref-stat-label">
-                  Deepfake CV Acc
+                  Test accuracy
                 </span>
               </div>
 
@@ -177,7 +177,7 @@ export default function Home() {
               <div className="ref-stat-item">
                 <span className="ref-stat-value">RAG + ML</span>
                 <span className="ref-stat-label">
-                  Production Focus
+                  Project focus
                 </span>
               </div>
             </div>
@@ -359,7 +359,7 @@ export default function Home() {
         <a
           href="#about"
           className="ref-hero-scroll"
-          aria-label="Scroll to the About section"
+          aria-label="Scroll down to the About section"
         >
           <span className="ref-mouse-icon" aria-hidden="true">
             <span className="ref-mouse-wheel" />
@@ -367,6 +367,6 @@ export default function Home() {
           <span className="ref-scroll-text">SCROLL DOWN</span>
         </a>
       </section>
-    </main>
+    </div>
   );
 }

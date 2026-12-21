@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Bot,
   Cog,
@@ -79,11 +77,20 @@ const achievements: Achievement[] = [
       "Comprehensive workshop exploring autonomous vehicle architectures, intelligent transportation systems, sensor fusion, and self-driving computer vision models.",
   },
   {
+    id: "be10x-ai",
+    icon: <Sparkles size={22} aria-hidden="true" />,
+    title: "AI Tools Workshop",
+    organization: "Be10x",
+    duration: "Workshop certificate",
+    category: "AI Tools",
+    description: "Completed the Be10x workshop on using AI tools.",
+  },
+  {
     id: "ncc-cert",
     icon: <Shield size={22} aria-hidden="true" />,
     title: "NCC 'C' Certificate",
     organization: "16 Kerala Battalion, National Cadet Corps",
-    duration: "B Grade Verified",
+    duration: "B Grade",
     category: "Leadership & Discipline",
     description:
       "Rigorous leadership, tactical discipline, operational teamwork, resilience under pressure, and structured field training through Sainik School Kazhakkootam & NCC.",
@@ -100,7 +107,7 @@ export default function Achievements() {
             Certifications &amp; <span>Honors</span>
           </h2>
           <p className="section-subtitle">
-            Verified industry training, robotics workshops, and national technical credentials.
+            Internships, workshops, and certificates in robotics, AI, and leadership.
           </p>
         </div>
 
@@ -131,7 +138,7 @@ export default function Achievements() {
                     </>
                   ) : (
                     <>
-                      <span className="achievement-label" style={{ opacity: 0.85 }}>Verified Credential</span>
+                      <span className="achievement-label" style={{ opacity: 0.85 }}>Completed</span>
                       <span className="achievement-arrow" aria-hidden="true" style={{ color: "#22c55e" }}>
                         <CheckCircle2 size={15} />
                       </span>
@@ -149,7 +156,6 @@ export default function Achievements() {
                 rel="noopener noreferrer"
                 className="achievement-card"
                 title={`View ${item.title} Certificate`}
-                aria-label={`View certificate for ${item.title} (opens JPG in new tab)`}
               >
                 {cardContent}
               </a>
@@ -157,7 +163,6 @@ export default function Achievements() {
               <div
                 key={item.id}
                 className="achievement-card"
-                aria-label={`${item.title} - ${item.organization}`}
               >
                 {cardContent}
               </div>
@@ -172,12 +177,9 @@ export default function Achievements() {
               <Sparkles size={24} />
             </div>
             <div className="achievement-bottom-content">
-              <h3>Continuous Technical Evolution</h3>
+              <h3>What I’m learning now</h3>
               <p>
-                Engineering excellence demands relentless curiosity. Every internship,
-                hands-on lab, certification, and technical competition deepens my
-                mastery across machine learning architectures, real-time embedded systems,
-                and production-grade software delivery.
+                I’m currently refining how PARALLAX combines audio and video evidence and studying why freelance projects miss milestones in TRUSTMILE.
               </p>
             </div>
           </div>

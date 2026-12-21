@@ -22,8 +22,20 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "saferent",
+    image: "/projects/covers/saferent.webp",
+    badge: "Rental Safety",
+    title: "SafeRent",
+    summary: "Rental property hazard reporting",
+    description:
+      "Tenants can check nearby properties for reported hazards. I built the safety scoring, evidence uploads, and dispute workflow for landlords and inspectors.",
+    status: "in-progress",
+    technologies: ["Django REST Framework", "PostgreSQL", "React", "Docker"],
+    github: "https://github.com/thexcomrade/saferent",
+  },
+  {
     slug: "trip-geni",
-    image: "/projects/tripgenius.jpg",
+    image: "/projects/covers/tripgenius.webp",
     badge: "Generative AI & RAG",
     title: "Trip Geni",
     summary: "AI-Powered Full-Stack Travel Planning Platform",
@@ -41,12 +53,12 @@ export const projects: Project[] = [
       { label: "Knowledge Base", value: "100+ Destinations" },
       { label: "Architecture", value: "Full-Stack RAG" },
     ],
-    github: "https://github.com/thexcomrade/TripGenius",
+    github: "https://github.com/thexcomrade/tripgeni",
     demo: "https://tripgenius-kohl.vercel.app/",
   },
   {
     slug: "deepfake-detection",
-    image: "/projects/deepfake.jpg",
+    image: "/projects/covers/deepfake.webp",
     badge: "Computer Vision & ML",
     title: "Deepfake Face Detection System",
     summary: "High-Precision Facial Manipulation Classifier",
@@ -68,8 +80,32 @@ export const projects: Project[] = [
     demo: "https://deepfakefacedetection.vercel.app/",
   },
   {
+    slug: "parallax",
+    image: "/projects/covers/parallax.webp",
+    badge: "College Project",
+    title: "PARALLAX",
+    summary: "Audio-visual deepfake detection",
+    description:
+      "I built a pipeline that analyzes facial motion and speech across 16-frame video windows. I’m refining how it weighs audio and visual evidence to detect manipulated clips.",
+    status: "completed",
+    technologies: ["Python", "PyTorch", "ViT-B/16", "MFCC"],
+    github: "https://github.com/thexcomrade/parallax",
+  },
+  {
+    slug: "trustmile",
+    image: "/projects/covers/trustmile.webp",
+    badge: "Research & Design",
+    title: "TRUSTMILE",
+    summary: "Freelance project risk research",
+    description:
+      "What makes a freelance project stall? I’m mapping how clients and freelancers agree on milestones, track deliverables, and spot early signs of delay.",
+    status: "in-progress",
+    technologies: ["Requirements analysis", "System design", "Risk modeling"],
+    github: "https://github.com/thexcomrade/trustmile",
+  },
+  {
     slug: "nutriplan-ai",
-    image: "/projects/nutriplan.jpg",
+    image: "/projects/covers/nutriplan.webp",
     badge: "Healthcare & Nutrition AI",
     title: "Nutri Plan AI",
     summary: "AI-Powered Dietary Intelligence Prototype",
@@ -90,7 +126,7 @@ export const projects: Project[] = [
   },
   {
     slug: "smart-obstacle-robot",
-    image: "/projects/robot.jpg",
+    image: "/projects/covers/robot.webp",
     badge: "Robotics & Embedded",
     title: "Bluetooth Obstacle Avoidance Robot",
     summary: "Autonomous 4-Wheel Microcontroller Mobile Robot",
@@ -112,7 +148,7 @@ export const projects: Project[] = [
   },
   {
     slug: "frobo-companion",
-    image: "/projects/frobo.jpg",
+    image: "/projects/covers/frobo.webp",
     badge: "Hardware & Robotics",
     title: "FROBO Companion Robot",
     summary: "Interactive Desktop Companion Prototype",
@@ -133,7 +169,7 @@ export const projects: Project[] = [
   },
   {
     slug: "love-chronicles",
-    image: "/projects/lovechronicles.jpg",
+    image: "/projects/covers/lovechronicles.webp",
     badge: "Interactive Web",
     title: "Love Chronicles",
     summary: "Dynamic Storytelling & Animated Web Experience",

@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import {
   FaCheckCircle,
@@ -26,11 +24,11 @@ export default function Experience() {
         {/* Section Heading */}
         <div className="section-header">
           <h2 className="section-title">
-            Professional <span>Experience &amp; Industry</span>
+            Professional <span>Experience</span>
           </h2>
 
           <p className="section-subtitle">
-            Transforming AI &amp; ML theoretical models into scalable, production-grade applications.
+            My internship combines Python backend development with applied AI.
           </p>
         </div>
 
@@ -67,7 +65,7 @@ export default function Experience() {
               </div>
 
               <p className="exp-summary-text">
-                Six-month Artificial Intelligence and Machine Learning internship. Engineering full-stack and backend services with Next.js, TypeScript, Python, and FastAPI. Developing RAG knowledge pipelines with destination datasets to power intelligent, personalized travel planning.
+                I develop REST APIs with FastAPI and connect them to Next.js and TypeScript interfaces. I integrated the OpenAI API into a retrieval pipeline that uses curated destination data to answer travel questions.
               </p>
 
               {/* Skills Tags */}
@@ -93,7 +91,7 @@ export default function Experience() {
                     <h4>Tourism RAG &amp; LLM Pipelines</h4>
 
                     <p>
-                      Curating destination knowledge bases and engineering fallback generation routines.
+                      Retrieving relevant destination information before generating an itinerary.
                     </p>
                   </div>
                 </div>
@@ -107,7 +105,7 @@ export default function Experience() {
                     <h4>Full-Stack &amp; API Integration</h4>
 
                     <p>
-                      Building high-performance async FastAPI endpoints paired with Next.js &amp; TypeScript.
+                      Connecting travel preferences from the web interface to Python endpoints.
                     </p>
                   </div>
                 </div>
@@ -120,24 +118,23 @@ export default function Experience() {
                 {/* Header */}
                 <div className="id-badge-top">
                   <span className="id-brand-text">
-                    STACKMOD
+                    STACKUP
                   </span>
 
                   <span className="id-verified-pill">
                     <FaCheckCircle />
-                    VERIFIED INTERN
+                    AI/ML INTERN
                   </span>
                 </div>
 
                 {/* ID Photo */}
                 <div className="id-photo-wrapper">
                   <Image
-                    src="/stackmodid.jpeg"
-                    alt="Devanarayanan - Stackmod ID"
+                    src="/deva.png"
+                    alt="Devanarayanan V S"
                     width={260}
                     height={300}
                     className="id-photo-img"
-                    priority
                   />
 
                   <div className="id-photo-shimmer" />
@@ -150,7 +147,7 @@ export default function Experience() {
                   </h4>
 
                   <p className="id-title">
-                INTERN SOFTWARE ENGINEER
+                SOFTWARE ENGINEER INTERN
                   </p>
 
                   <div className="id-fields-grid">

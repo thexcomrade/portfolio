@@ -27,6 +27,8 @@ export default function Posters() {
   const [viewMode, setViewMode] = useState<"carousel" | "grid">("carousel");
   const [isMobile, setIsMobile] = useState(false);
 
+  const lightbox = useRef<HTMLDialogElement>(null);
+
   // Touch tracking for mobile swipe gestures
   const touchStartX = useRef<number | null>(null);
   const touchCurrentX = useRef<number | null>(null);
@@ -115,6 +117,7 @@ export default function Posters() {
         return;
       }
 
+      if (!(e.target instanceof Element) || !e.target.closest(".posters-carousel-container, .carousel-dots-track")) return;
       if (e.key === "ArrowRight") showNext();
       if (e.key === "ArrowLeft") showPrev();
     };
@@ -123,17 +126,18 @@ export default function Posters() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [lightboxPoster, filteredPosters, showNext, showPrev]);
 
-  // Lock body scroll when lightbox modal is open
+  const isOpen = Boolean(lightboxPoster);
   useEffect(() => {
-    if (lightboxPoster) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    const modal = lightbox.current;
+    if (!isOpen || !modal) return;
+    const previous = document.body.style.overflow;
+    modal.showModal();
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "";
+      modal.close();
+      document.body.style.overflow = previous;
     };
-  }, [lightboxPoster]);
+  }, [isOpen]);
 
   return (
     <section id="designs" className="page-section posters-section">
@@ -161,7 +165,7 @@ export default function Posters() {
           {/* Category Filter Pills */}
           <div
             className="posters-filter-bar"
-            role="tablist"
+            role="group"
             aria-label="Filter poster categories"
           >
             {posterCategories.map((cat) => {
@@ -175,8 +179,7 @@ export default function Posters() {
                 <button
                   key={cat}
                   type="button"
-                  role="tab"
-                  aria-selected={isActive}
+                  aria-pressed={isActive}
                   className={`poster-filter-pill ${isActive ? "active" : ""}`}
                   onClick={() => {
                     setSelectedCategory(cat);
@@ -330,7 +333,12 @@ export default function Posters() {
                       }}
                       role="button"
                       tabIndex={isCurrent ? 0 : -1}
-                      aria-label={`${poster.title} - ${poster.category} (${isCurrent ? "Click to view full size" : "Click to select"})`}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault();
+                          setLightboxPoster(poster);
+                        }
+                      }}
                       title={isCurrent ? "Click to inspect full resolution" : `Jump to ${poster.title}`}
                     >
                       <div className="carousel-card-inner">
@@ -339,7 +347,6 @@ export default function Posters() {
                           alt={poster.title}
                           fill
                           sizes="(max-width: 640px) 240px, (max-width: 1024px) 300px, 340px"
-                          priority={isCurrent && activePosterIndex === 0}
                           className="carousel-card-img"
                         />
 
@@ -386,13 +393,12 @@ export default function Posters() {
             </div>
 
             {/* Quick-Jump Dot Track */}
-            <div className="carousel-dots-track" role="tablist" aria-label="Jump to poster">
+            <div className="carousel-dots-track" role="group" aria-label="Jump to poster">
               {filteredPosters.map((p, idx) => (
                 <button
                   key={p.id}
                   type="button"
-                  role="tab"
-                  aria-selected={idx === activePosterIndex}
+                  aria-pressed={idx === activePosterIndex}
                   className={`carousel-dot ${idx === activePosterIndex ? "active" : ""}`}
                   onClick={() => setActivePosterIndex(idx)}
                   aria-label={`Go to poster ${idx + 1}: ${p.title}`}
@@ -418,7 +424,6 @@ export default function Posters() {
                   onClick={() => setLightboxPoster(poster)}
                   tabIndex={0}
                   role="button"
-                  aria-label={`Inspect ${poster.title} in full resolution`}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
@@ -488,8 +493,9 @@ export default function Posters() {
           ACCESSIBLE FULL-RESOLUTION LIGHTBOX MODAL
       ======================================================== */}
       {lightboxPoster !== null && (
-        <div
+        <dialog ref={lightbox}
           className="poster-lightbox-backdrop"
+          style={{ width: "100%", height: "100%", maxWidth: "none", maxHeight: "none", color: "inherit", border: 0 }}
           role="dialog"
           aria-modal="true"
           aria-label={`Viewing ${lightboxPoster.title} in full resolution`}
@@ -537,7 +543,7 @@ export default function Posters() {
               </span>
             </div>
           </div>
-        </div>
+        </dialog>
       )}
     </section>
   );

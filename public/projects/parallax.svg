@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 506" width="900" height="506">
+  <title>PARALLAX</title>
+  <defs>
+    <radialGradient id="light" cx="20%" cy="42%" r="90%">
+      <stop stop-color="#372074"/><stop offset="1" stop-color="#080e1b"/>
+    </radialGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" stroke="#7de4ff" opacity=".13" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="506" fill="url(#light)"/>
+  <rect width="900" height="506" fill="url(#grid)"/>
+  <g stroke="#7de4ff" fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M75 222V181H117M183 181H225V222M75 284V325H117M183 325H225V284"/>
+<path d="M62 253H94L110 222 126 289 146 198 164 301 182 230 195 253H238"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-weight="bold">
+    <text x="300" y="252" font-size="86" fill="white">PARALLAX</text>
+    <text x="304" y="309" font-size="24" letter-spacing="5" fill="#7de4ff">AUDIO + VIDEO</text>
+  </g>
+</svg>

@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <div className="page-wrapper">
+      <main id="main" className="page-wrapper">
         <Hero />
         <About />
         <Skills />
@@ -23,7 +23,7 @@ export default function Home() {
         <Achievements />
         <Contact />
         <Footer />
-      </div>
+      </main>
     </>
   );
 }
